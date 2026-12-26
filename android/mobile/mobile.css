@@ -1,0 +1,219 @@
+/* Last stylesheet in the APK. Keep WebGL full bleed and inset only touch targets. */
+html:root {
+  -webkit-text-size-adjust: 100%;
+  --p: max(12px, 1.9vw, var(--cutout, 0px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --top: max(8px, 2vh, env(safe-area-inset-top));
+  --bottom: max(10px, 2.8vh, env(safe-area-inset-bottom));
+  --g: clamp(4px, .78vw, 10px);
+  --size: clamp(24px, min(11vh, (100vw - 2 * var(--p) - 320px - 8 * var(--g)) / 9), 64px);
+  --tool: clamp(34px, 9.4vh, 45px);
+  --second: calc(var(--top) + var(--tool) + 6px);
+  --thumb: calc(var(--bottom) + clamp(46px, 12vh, 73px));
+}
+#mobileGuide {margin-top: min(5vh, 32px); color: #c5dce0; font-size: 13px; line-height: 1.95; letter-spacing: .045em}
+#load #progress {max-width: 90vw; line-height: 1.5}
+[data-touch-text] {font-size: 0 !important; letter-spacing: 0 !important}
+[data-touch-text]::after {content: attr(data-touch-text); font: 500 12px/1.45 var(--font)}
+#progress[data-touch-text]::after {font-size: 14px}
+#artType[data-touch-text]::after {font-size: 11px}
+#header {top: var(--top)}
+#region {gap: 8px}
+#region .rose {width: var(--tool); height: var(--tool)}
+#region .icon {width: 82%; height: 82%}
+#region strong {font-size: clamp(17px, 4.8vh, 25px); white-space: nowrap}
+#district, #north, #topTools .separator, #topTools [data-act=map],
+#topTools .helpBtn span, #controls, #healthSigil, #deck kbd, #shelf kbd, .quick kbd, #actions kbd {display: none !important}
+#topTools {gap: clamp(4px, .75vw, 9px)}
+#topTools .round, #topTools .tool, #topTools .helpBtn {
+  height: var(--tool); min-width: var(--tool); margin: 0; gap: 5px;
+  border: 1px solid #fce5b779; background: linear-gradient(154deg, #142f46b8, #0c1a2ed1);
+}
+#topTools .helpBtn, #topTools .round, #topTools #perspective {width: var(--tool); padding: 0}
+#topTools .tool.enabled {background: #0c4544e8; border-color: #8af8cb}
+#topTools .tool.pending {border-color: #ffce73}
+#topTools .icon {width: 19px; height: 19px}
+#topTools #perspective span, #topTools .tool b {display: none}
+#hud #inputModes {top: var(--second); padding: 2px; left: var(--p)}
+#inputModes button {height: clamp(27px, 7.3vh, 35px); padding: 0 clamp(6px, 1vw, 11px); font-size: clamp(11px, 2.9vh, 14px)}
+#inputModes i {display: none}
+#mobilePractice {position: absolute; top: var(--second); right: var(--p); display: flex; gap: 6px}
+#mobilePractice button {
+  font-size: clamp(12px, 3vh, 14px); letter-spacing: .04em; min-width: 48px;
+  height: clamp(33px, 8vh, 40px); padding: 0 12px; background: var(--glass);
+  border: 1px solid #edca859c; border-radius: 18px; box-shadow: 0 3px 10px #08182a38;
+}
+#mobilePractice #mobilePreview {color: #ffe2a1; border-color: #f5d288d4}
+.mobileBattle #mobilePractice, .mobileDemo #mobilePractice, .mobileDemo #inputModes {display: none}
+
+/* Thumb zones flank the spell bar. A separate jump button allows simultaneous input. */
+body.touch #joystick {
+  left: calc(var(--p) + 3px); bottom: calc(var(--bottom) + var(--size) + 18px);
+  background: #0e233846; box-shadow: inset 0 0 0 6px #fff2cd1c, 0 3px 12px #08142238;
+}
+body.touch #touchButtons {bottom: var(--thumb); right: var(--p); gap: clamp(6px, 1.2vw, 15px)}
+#touchButtons button, #touchButtons button + button {
+  display: flex; flex-direction: column; gap: 1px; font-size: 11px; line-height: 1.2;
+  width: clamp(44px, 12.3vh, 62px); height: auto; aspect-ratio: 1;
+}
+#touchButtons button + button {width: clamp(55px, 15.8vh, 78px); background: linear-gradient(155deg, #29516cde, #0a1e34da); font-size: 12px}
+#touchButtons button .icon {width: 18px; height: 18px}
+#touchButtons button + button .icon {width: 24px; height: 24px}
+#hud #vitals, #hud:has(#owlHud:not([hidden])) #vitals {bottom: var(--bottom); top: auto; left: var(--p)}
+#vitals .healthTrack {width: clamp(76px, 12vw, 136px); height: 7px; margin: 3px 0 2px}
+#actions {bottom: var(--bottom); top: auto; gap: 5px}
+#actions .actionBtn {
+  width: auto; min-width: 43px; height: clamp(35px, 9vh, 47px); padding: 0 8px;
+  border-radius: 8px; font-size: 12px; gap: 4px;
+}
+#actions .actionBtn span {display: inline}
+#actions .actionBtn .icon {display: none}
+#dock {gap: clamp(10px, 2.8vh, 18px)}
+#strip {touch-action: none}
+#strip #shelf, #strip #deck {
+  top: 50%; padding: 0; display: flex; align-items: center; justify-content: center;
+  width: clamp(33px, 4.5vw, 50px); height: clamp(34px, 9.2vh, 50px);
+  background: #102739b8; border: 1px solid #edd9a284; border-radius: 9px;
+}
+#strip #shelf {right: calc(100% + var(--g) + 2px); left: auto}
+#strip #deck {left: calc(100% + var(--g) + 2px); right: auto}
+#shelf b {font: 600 16px Georgia}
+#shelf b small {font-size: 11px}
+#strip #shelf span, #strip #deck span {display: none}
+#strip #deck .icon {width: 21px; height: 21px}
+#spellLead {gap: 1px; max-width: min(60vw, calc(100vw - 2 * var(--p) - 240px))}
+#spellLead > div {gap: 6px}
+#spellLead > div::before, #spellLead > div::after {display: none}
+#spellName {font-size: clamp(17px, 4.65vh, 26px); letter-spacing: .04em}
+#artType {font-size: 11px; min-height: 21px; letter-spacing: .04em}
+#spellLead #instruction {font-size: clamp(11px, 3vh, 14px); line-height: 1.5; min-height: 19px; letter-spacing: .01em}
+#castNote, #castNote[data-touch-text]::after {font-size: 11px}
+.quick.selected {transform: translateY(-2px) scale(1.045)}
+.quick.selected::before {top: -6px; width: 6px; height: 6px; left: calc(50% - 3px)}
+#chest {top: auto; bottom: calc(var(--bottom) + var(--size) + 80px); padding: 7px 16px; font-size: 13px}
+#notice, #demo, #trialHud {top: var(--second); padding: 7px 14px; font-size: 12px}
+#notice {max-width: 47vw; top: calc(var(--second) + 40px); line-height: 1.45}
+#hud.mobileDemo #notice {top: calc(var(--second) + 42px)}
+#demo button {min-height: 23px}
+#hud #formBadge {top: calc(var(--second) + 39px); transform: scale(.74); transform-origin: top right}
+body.touch #hud #feed, body.touch #hud #miniCam, body.touch #hud #speech {
+  top: calc(var(--second) + 40px); bottom: auto; left: var(--p);
+}
+body.touch #hud #feed {width: clamp(90px, 28vh, 168px)}
+body.touch #hud #speech {min-height: 28px; padding: 3px 7px; gap: 5px; font-size: 11px; max-width: 26vw}
+body.touch.hasMic #hud #feed, body.touch.hasMic #hud #miniCam {top: calc(var(--second) + 72px)}
+body.touch.hasMic #hud #feed {width: clamp(78px, 23vh, 145px)}
+#hud #motionGauge {top: 40%; left: auto; right: var(--p); transform: scale(.72); transform-origin: top right}
+#hud #signals {top: auto; bottom: calc(var(--thumb) + 24vh); left: auto; right: var(--p); transform: none; font-size: 11px}
+
+/* Let a player scroll the spell list and its details independently. */
+#veil {backdrop-filter: none; background: #061320bd}
+#panel[data-view] {max-width: calc(100vw - 2 * var(--p)); max-height: calc(100vh - var(--top) - var(--bottom))}
+#panel[data-view] .modalHead {padding: 6px 0; margin: 0 16px; min-height: 48px; flex: none}
+#panel .modalHead .round {width: 35px; height: 35px}
+#panelTitle {font-size: clamp(21px, 5.6vh, 30px)}
+#panelIcon {height: 25px; width: 25px; margin-right: 8px}
+#panelSub {font-size: 12px; padding-left: 10px; margin-left: 10px}
+#panel #content {padding: 9px 7px 6px; margin: 0 7px 5px; min-height: 0}
+#panel[data-view=book] {height: min(94vh, 810px); width: min(97vw, 1120px)}
+#panel[data-view=book] #content {flex: 1; overflow: hidden}
+.bookGrid {height: 100%; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 10px}
+.bookGrid .collection, .bookGrid .detail {
+  justify-content: flex-start; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.bookGrid .collection {gap: 8px}
+.bookGrid .collection > *, .bookGrid .detail > * {flex-shrink: 0}
+.bookGrid .tabs, .bookGrid .bookFoot {position: sticky; z-index: 2; background: #102539}
+.bookGrid .tabs {top: 0; padding: 3px}
+.bookGrid .tabs button {height: 32px; font-size: 12px; letter-spacing: 0; white-space: nowrap}
+.bookGrid .tabs button .icon, .bookGrid .tabs small {display: none}
+.bookGrid .detail {padding: 12px; gap: 10px}
+.bookGrid .bookFoot {bottom: -12px; margin-inline: -8px; padding: 7px 4px; border-top: 1px solid var(--edge)}
+.bookGrid .bookFoot .btn {padding: 0 5px; font-size: 12px; min-width: 0; height: 36px; min-height: 36px}
+.bookGrid .bookFoot .btn .icon {display: none}
+.bookGrid .bookFoot > div:last-child {gap: 5px}
+.bookGrid .slots {margin-bottom: 13px}
+.bookGrid .spellArt .art {width: clamp(46px, 12vh, 70px)}
+.bookGrid .spellArt h3 {font-size: 21px}
+.bookGrid .description {font-size: 13px; min-height: 0}
+.bookGrid .recipe {gap: 8px; padding: 10px 0}
+.bookGrid .recipe span {min-width: 0}
+.bookGrid .gesture svg {width: 24px; height: 23px}
+.lesson .keyGrid {grid-template-columns: repeat(2, 1fr); margin: 0 0 15px; gap: 8px}
+.lesson .keyGrid div {justify-content: flex-start; gap: 8px; font-size: 12px}
+.lesson .keyGrid kbd {min-width: 96px; text-align: center}
+#content .optionRow {gap: 10px}
+#content .optionRow .choice button {padding: 0 10px}
+#content .trialCard {padding: 4px}
+#content .trialCard .swordSeal {margin: 4px auto 12px; width: 55px; height: 55px; font-size: 22px}
+#content .trialCard h3 {margin-bottom: 10px; font-size: 23px}
+#content .trialCard p {font-size: 13px; line-height: 1.7}
+#content .trialCard .best {margin: 12px auto}
+#content .trialCard footer {padding-top: 8px}
+
+@media (max-width: 940px) {
+  #vitals .healthTrack {width: clamp(70px, 10vw, 88px)}
+  #vitals .healthTitle span:last-child {display: none}
+  #topTools .tool {width: var(--tool); padding: 0}
+  #topTools .tool span, #realmShortcut {display: none}
+  .bookGrid .library:not(.secrets) {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .bookGrid .spellCard strong {font-size: 11px; letter-spacing: 0}
+  .bookGrid .tabs button {font-size: 11px}
+  #actions .actionBtn {min-width: 39px; padding: 0 6px}
+  #mobilePractice button {padding: 0 9px}
+}
+@media (max-width: 680px) {
+  html:root {--size: clamp(22px, (100vw - 274px - 2 * var(--p) - 8 * var(--g)) / 9, 39px)}
+  #strip #shelf, #strip #deck {width: 30px}
+  #actions .actionBtn {min-width: 35px; font-size: 11px; padding: 0 4px}
+  #vitals .healthTrack {width: 71px}
+  #vitals .healthTitle span:last-child {display: none}
+  #panelSub {display: none}
+  .bookGrid .tabs {display: grid; grid-template-columns: repeat(3, 1fr)}
+  .bookGrid .detail {padding: 10px}
+  .bookGrid .bookFoot {bottom: -10px}
+  .bookGrid .bookFoot .btn {font-size: 11px; padding: 0 3px}
+  .bookGrid .bookFoot .btn:first-child {flex: 1.8}
+  .mapGrid {grid-template-columns: .8fr 1.2fr; gap: 9px}
+  .chart .legend, .mapRight .tip {display: none}
+  .mapRight, .chart {gap: 6px}
+  .mapRight .btn {height: 35px; min-height: 35px}
+  .mapRight .choice button {height: 28px; padding: 0 6px}
+  .places .loc {height: 30px; gap: 4px; padding: 0 5px; font-size: 12px}
+  .atlas {width: min(98%, 58vh)}
+  .lesson .keyGrid kbd {min-width: 83px; font-size: 11px}
+}
+@media (max-height: 430px) {
+  #gateMark {width: 57px}
+  #load h1 {font-size: 37px; margin-block: 11px 15px}
+  #load .rule {margin-bottom: 17px}
+  #progressTrack {margin-top: 13px}
+  #mobileGuide {font-size: 12px}
+  #hud #owlHud {top: 4px; width: min(38vw, 310px); padding: 0 6px; transform: translateX(-50%) scale(.85); transform-origin: top center}
+  #hud #omen {top: auto; bottom: calc(var(--bottom) + var(--size) + 76px); padding-block: 4px}
+  #hud.mobileBattle #notice {top: 70px; max-width: 40vw}
+  #hud.mobileBattle #verse {top: 106px}
+  #hud #motionGauge {transform: scale(.63)}
+  #hud #formBadge {transform: scale(.65)}
+  #panel[data-view=map] .modalHead {height: 45px; min-height: 45px}
+  #panel[data-view=map] #content {padding-block: 6px}
+  .mapRight .tip {display: none}
+  .chart .legend {display: none}
+  .atlas {width: min(100%, 62vh)}
+}
+@media (max-height: 360px) {
+  #mobileGuide {margin-top: 11px}
+  #hud #feed #calibrate {height: 21px; font-size: 10px}
+  body.touch.hasMic #hud #feed {width: max(68px, 21vh)}
+
+  #spellLead {gap: 0}
+  #castNote[data-touch-text]::after {font-size: 10px}
+  #hud #motionGauge {top: 36%}
+  #hud #signals {bottom: calc(var(--thumb) + 23vh)}
+  #hud #trialHud {font-size: 11px; padding-inline: 7px}
+}
+@media (min-width: 1050px) {
+  #actions .actionBtn .icon {display: inline-flex; width: 18px}
+  #actions .actionBtn {padding: 0 10px; font-size: 14px}
+  #topTools .tool {font-size: 14px}
+  #hud #motionGauge {transform: scale(.87)}
+}

@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "format": "glTF 2.0 binary",
+  "unit": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "handedness": "right",
+  "localAxes": "XYZ, radians. Anatomical right is -X when viewed from +Z. All named pivots have identity rest rotation and unit scale.",
+  "coordinates": "nodes.position is parent-local, nodes.world is relative to an untransformed asset root at rest. Bounds include accessories.",
+  "render": {
+    "threeRevision": 180,
+    "output": "sRGB",
+    "toneMapping": "NoToneMapping",
+    "color": "Linear COLOR_0. Use GLTFLoader materials with vertexColors enabled. Do not apply a second sRGB conversion.",
+    "textures": 0,
+    "requiredExtensions": [],
+    "animations": 0,
+    "skin": false
+  },
+  "assets": {
+    "dummy": {
+      "sha256": "0d61b688d279a1afc37993d5e2240649269860353981ddb2d9110dbcd7ca7539",
+      "bytes": 1170076,
+      "triangles": 24006,
+      "primitives": 12,
+      "materials": [
+        {
+          "name": "dummy_Gilt",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.47,
+            "roughnessFactor": 0.32
+          }
+        },
+        {
+          "name": "dummy_Pigment",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.035,
+            "roughnessFactor": 0.61
+          }
+        }
+      ],
+      "file": "dummy.glb",
+      "dimensions": [
+        2.268921,
+        2.380021,
+        0.833176
+      ],
+      "bounds": {
+        "min": [
+          -1.316323,
+          0,
+          -0.416588
+        ],
+        "max": [
+          0.952598,
+          2.380021,
+          0.416588
+        ]
+      },
+      "nodes": {
+        "Base": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "world": [
+            0,
+            0,
+            0
+          ],
+          "parent": null,
+          "directMeshes": 2
+        },
+        "Body": {
+          "position": [
+            0,
+            0.648,
+            0
+          ],
+          "world": [
+            0,
+            0.648,
+            0
+          ],
+          "parent": "Base",
+          "directMeshes": 2
+        },
+        "ArmL": {
+          "position": [
+            0.421,
+            0.94,
+            0
+          ],
+          "world": [
+            0.421,
+            1.588,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 2
+        },
+        "ArmR": {
+          "position": [
+            -0.421,
+            0.94,
+            0
+          ],
+          "world": [
+            -0.421,
+            1.588,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 2
+        },
+        "Weapon": {
+          "position": [
+            -0.492,
+            -0.153,
+            0.28
+          ],
+          "world": [
+            -0.913,
+            1.435,
+            0.28
+          ],
+          "parent": "ArmR",
+          "directMeshes": 2
+        },
+        "Head": {
+          "position": [
+            0,
+            1.164,
+            0
+          ],
+          "world": [
+            0,
+            1.812,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 2
+        }
+      },
+      "label": "麦穗剑士",
+      "root": "Base",
+      "origin": "ground",
+      "target": {
+        "node": "Body",
+        "centerLocal": [
+          0,
+          0.732,
+          0.383
+        ],
+        "centerWorld": [
+          0,
+          1.38,
+          0.383
+        ],
+        "suggestedHitRadius": 0.35,
+        "bullseyeRadius": 0.066
+      },
+      "drive": {
+        "Base": "整座倾倒。需要沿底缘滚倒时，外加支点或补偿高度。",
+        "Body": "以底座上方球铰为中心绕 X/Z 受击摆动并衰减回零。",
+        "Head": "颈部转向，绕 Y。",
+        "ArmL": "以左肩为中心抬手。",
+        "ArmR": "以右肩为中心挥剑。",
+        "Weapon": "右掌握点。先保存 parent、position、quaternion、scale，再用 scene.attach(weapon) 脱手。复位时恢复原父级及保存的局部姿态。"
+      }
+    },
+    "sentinel": {
+      "sha256": "13d53efee01603aca1fb9958919cd12c5c1c9fb5fcb58a0f9b563152f6692aef",
+      "bytes": 1686788,
+      "triangles": 24528,
+      "primitives": 14,
+      "materials": [
+        {
+          "emissiveFactor": [
+            0.01548,
+            0.2408,
+            0.258
+          ],
+          "name": "sentinel_Aether",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.1,
+            "roughnessFactor": 0.21
+          }
+        },
+        {
+          "name": "sentinel_Gilt",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.47,
+            "roughnessFactor": 0.32
+          }
+        },
+        {
+          "name": "sentinel_Pigment",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.035,
+            "roughnessFactor": 0.61
+          }
+        }
+      ],
+      "file": "sentinel.glb",
+      "dimensions": [
+        3.534374,
+        3.453381,
+        1.446
+      ],
+      "bounds": {
+        "min": [
+          -1.767187,
+          0.142,
+          -0.612
+        ],
+        "max": [
+          1.767187,
+          3.595381,
+          0.834
+        ]
+      },
+      "nodes": {
+        "Base": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "world": [
+            0,
+            0,
+            0
+          ],
+          "parent": null,
+          "directMeshes": 0
+        },
+        "Body": {
+          "position": [
+            0,
+            1.47,
+            0
+          ],
+          "world": [
+            0,
+            1.47,
+            0
+          ],
+          "parent": "Base",
+          "directMeshes": 3
+        },
+        "ArmL": {
+          "position": [
+            0.994,
+            0.918,
+            0
+          ],
+          "world": [
+            0.994,
+            2.388,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 3
+        },
+        "ArmR": {
+          "position": [
+            -0.994,
+            0.918,
+            0
+          ],
+          "world": [
+            -0.994,
+            2.388,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 3
+        },
+        "Core": {
+          "position": [
+            0,
+            0.596,
+            0.634
+          ],
+          "world": [
+            0,
+            2.066,
+            0.634
+          ],
+          "parent": "Body",
+          "directMeshes": 2
+        },
+        "Head": {
+          "position": [
+            0,
+            1.079,
+            0
+          ],
+          "world": [
+            0,
+            2.549,
+            0
+          ],
+          "parent": "Body",
+          "directMeshes": 3
+        }
+      },
+      "label": "守昼巨像",
+      "root": "Base",
+      "origin": "ground",
+      "groundClearance": 0.142,
+      "topAboveGround": 3.595381,
+      "target": {
+        "node": "Core",
+        "centerLocal": [
+          0,
+          0,
+          0
+        ],
+        "frontLocal": [
+          0,
+          0,
+          0.2
+        ],
+        "suggestedHitRadius": 0.23
+      },
+      "drive": {
+        "Base": "地面定位点，自身无网格。",
+        "Body": "躯干和裙甲一起悬浮，建议在初始 Y 上叠加 ±0.06 m。",
+        "Head": "颈轴左右看。",
+        "ArmL": "以肩轴绕 X 负向出拳。",
+        "ArmR": "以肩轴绕 X 负向出拳。",
+        "Core": "胸口内核。可缩放或向局部 +Z 推出。只调整 Core_Aether 时先克隆它的材质，避免联动眼部及甲片。"
+      }
+    },
+    "wand": {
+      "sha256": "08f51f6eb159dc03476d85879853a4c85ed6e7b8aade0accd455283f6f2b8b38",
+      "bytes": 821080,
+      "triangles": 14554,
+      "primitives": 3,
+      "materials": [
+        {
+          "emissiveFactor": [
+            0.01548,
+            0.2408,
+            0.258
+          ],
+          "name": "wand_Aether",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.1,
+            "roughnessFactor": 0.21
+          }
+        },
+        {
+          "name": "wand_Gilt",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.47,
+            "roughnessFactor": 0.32
+          }
+        },
+        {
+          "name": "wand_Pigment",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.035,
+            "roughnessFactor": 0.61
+          }
+        }
+      ],
+      "file": "wand.glb",
+      "dimensions": [
+        0.065203,
+        0.55,
+        0.061685
+      ],
+      "bounds": {
+        "min": [
+          -0.030811,
+          -0.09,
+          -0.026367
+        ],
+        "max": [
+          0.034392,
+          0.46,
+          0.035318
+        ]
+      },
+      "nodes": {
+        "Grip": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "world": [
+            0,
+            0,
+            0
+          ],
+          "parent": null,
+          "directMeshes": 3
+        },
+        "Tip": {
+          "position": [
+            0,
+            0.46,
+            0
+          ],
+          "world": [
+            0,
+            0.46,
+            0
+          ],
+          "parent": "Grip",
+          "directMeshes": 0
+        }
+      },
+      "label": "潮燕",
+      "root": "Grip",
+      "origin": "grip",
+      "length": 0.55,
+      "shaftAxis": "+Y",
+      "heelLocal": [
+        0,
+        -0.09,
+        0
+      ],
+      "castingDirectionLocal": [
+        0,
+        1,
+        0
+      ],
+      "drive": {
+        "Grip": "把场景根绑定手掌，用整个物件的四元数把本地 +Y 对准施法方向。",
+        "Tip": "更新世界矩阵后用 tip.getWorldPosition(out) 取世界发射点。方向为 Tip 世界坐标减 Grip 世界坐标并归一化。"
+      }
+    },
+    "chest": {
+      "sha256": "c0873e15b76aeeb244e33dd23b93597fa4291cce26d05ce024eea0f3f571fcdd",
+      "bytes": 1166508,
+      "triangles": 20292,
+      "primitives": 4,
+      "materials": [
+        {
+          "name": "chest_Gilt",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.47,
+            "roughnessFactor": 0.32
+          }
+        },
+        {
+          "name": "chest_Pigment",
+          "pbrMetallicRoughness": {
+            "metallicFactor": 0.035,
+            "roughnessFactor": 0.61
+          }
+        }
+      ],
+      "file": "chest.glb",
+      "dimensions": [
+        1.2,
+        0.758,
+        0.857
+      ],
+      "bounds": {
+        "min": [
+          -0.6,
+          0,
+          -0.382
+        ],
+        "max": [
+          0.6,
+          0.758,
+          0.475
+        ]
+      },
+      "nodes": {
+        "Base": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "world": [
+            0,
+            0,
+            0
+          ],
+          "parent": null,
+          "directMeshes": 2
+        },
+        "Lid": {
+          "position": [
+            0,
+            0.48,
+            -0.353
+          ],
+          "world": [
+            0,
+            0.48,
+            -0.353
+          ],
+          "parent": "Base",
+          "directMeshes": 2
+        }
+      },
+      "label": "蜜珀星匣",
+      "root": "Base",
+      "origin": "ground",
+      "hinge": {
+        "node": "Lid",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "closedRad": 0,
+        "openRad": -1.65
+      },
+      "lootAnchorLocal": [
+        0,
+        0.2,
+        0
+      ],
+      "drive": {
+        "Base": "固定箱身和下铰节。",
+        "Lid": "后铰轴，lid.rotation.x 从 0 插值到 -1.65。琥珀锁舌随盖运动，锁孔固定在箱身。"
+      }
+    }
+  },
+  "totalGlbBytes": 4844452
+}

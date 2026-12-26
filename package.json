@@ -1,0 +1,29 @@
+{
+  "name": "wanzhou-zhijing",
+  "version": "1.0.0",
+  "description": "万咒之境 — 基于 WebGL 2 与纯本地手势/木棍/体感/语音识别的 3D 魔法动作网页游戏",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://BinDragon6.github.io/wanzhou-zhijing/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BinDragon6/wanzhou-zhijing.git"
+  },
+  "scripts": {
+    "start": "node arcana/tools/server.mjs --open",
+    "arcana": "node arcana/tools/server.mjs --open",
+    "build": "node arcana/tools/standalone.mjs",
+    "build:arcana": "node arcana/tools/standalone.mjs",
+    "build:trainer": "node arcana/tools/trainer.mjs",
+    "build:web": "node arcana/tools/web-build.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "cannon-es": "^0.20.0",
+    "fflate": "^0.8.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.11"
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Project crest, with the outer points in the adaptive icon's safe area. -->
+    <group android:translateX="18" android:translateY="18">
+        <path android:fillColor="#15334B" android:strokeColor="#EAB66A" android:strokeWidth="1.6"
+            android:pathData="M36,2 L47,13 58,14 59,25 70,36 59,47 58,58 47,59 36,70 25,59 14,58 13,47 2,36 13,25 14,14 25,13 Z"/>
+        <path android:fillColor="#244761" android:strokeColor="#FFDF99" android:strokeWidth="1.4"
+            android:pathData="M36,10 A26,26 0,1 1,36,62 A26,26 0,1 1,36,10 Z"/>
+        <path android:fillColor="#FFD78C" android:strokeColor="#FFF2CB" android:strokeWidth="0.6"
+            android:pathData="M36,7 L40,28 57,15 44,33 65,36 44,39 57,57 40,44 36,65 32,44 15,57 28,39 7,36 28,33 15,15 32,28 Z"/>
+        <path android:fillColor="#102742" android:pathData="M36,16 L41,36 36,56 31,36 Z"/>
+        <path android:fillColor="#71FFF4" android:strokeColor="#FFF6C3" android:strokeWidth="1.4"
+            android:pathData="M36,26 L39.5,36 36,46 32.5,36 Z"/>
+    </group>
+</vector>

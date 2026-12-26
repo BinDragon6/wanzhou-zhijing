@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#112c39">
+  <meta name="color-scheme" content="dark">
+  <title>万咒之境 · 裂谷熔城</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/crest.svg">
+  <link rel="stylesheet" href="/arcana/style.css">
+  <link rel="stylesheet" href="/arcana/motion.css">
+  <link rel="stylesheet" href="/arcana/expansion.css">
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","cannon-es":"/node_modules/cannon-es/dist/cannon-es.js","fflate":"/node_modules/fflate/esm/browser.js"}}</script>
+</head>
+<body>
+<div id="load">
+  <div id="gateMark"></div>
+  <h1>万咒之境</h1><div class="rule"><i></i></div>
+  <p id="progress" role="status">唤醒风行原野</p>
+  <div id="progressTrack"><b></b></div>
+  <button id="retry" hidden>重新载入</button>
+</div>
+<main id="stage">
+  <canvas id="game" tabindex="0" aria-label="万咒之境，点击目标施法，左键拖动转向，选中裂空斩后右键横划，按 H 查看操作"></canvas>
+  <div id="shade"></div>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <div id="hud">
+    <div id="north"><div id="bearings"></div><i></i></div>
+    <div id="header">
+      <button id="region" data-act="map" title="打开地图 · M">
+        <span class="rose" data-i="compass"></span><span><strong id="place">晴风城堡</strong><small id="district">风行原野　 /　 自由探索</small></span>
+      </button>
+      <button id="realmShortcut" data-act="otherMap" title="切换世界地图 · M"><i data-i="map"></i><span id="warpName">裂谷熔城</span><i data-i="forward"></i></button>
+      <div id="topTools">
+        <button data-act="camera" class="tool" aria-label="开启摄像头" id="camera" title="摄像头 · C"><i data-i="hand"></i><span>摄像头</span><b></b></button>
+        <button data-act="mic" class="tool" aria-label="开启麦克风" id="mic" title="麦克风 · V"><i data-i="mic"></i><span>语音</span><b></b></button>
+        <button data-act="perspective" class="tool" id="perspective" title="切换视角 · O" aria-label="切换到第三人称" aria-pressed="false"><i data-i="eye"></i><span>第一人称</span></button>
+        <div class="separator"></div>
+        <button class="round" data-act="map" title="世界地图 · M" aria-label="世界地图"><i data-i="map"></i></button>
+        <button class="round" data-act="sound" title="声音开关 · P" aria-label="声音开关"><i id="speaker" data-i="sound"></i></button>
+        <button class="round" data-act="options" title="设置 · Esc" aria-label="设置"><i data-i="gear"></i></button>
+      </div>
+    </div>
+    <nav id="inputModes" aria-label="施法模式">
+      <button data-act="mode" data-mode="hand" aria-pressed="true" title="结印、吟唱与咒术 · Z"><i data-i="hand"></i>手势魔法</button>
+      <button data-act="mode" data-mode="wand" aria-pressed="false" title="握住木棍并念咒 · X"><i data-i="wand"></i>法杖魔法</button>
+      <button data-act="mode" data-mode="body" aria-pressed="false" title="上半身与双臂动作 · N"><i data-i="swords"></i>体感奥义</button>
+    </nav>
+    <div id="motionGauge" hidden><div id="nextPose"></div><div><div><strong id="motionName"></strong><small id="motionPct"></small></div><span id="motionNext"></span><div id="motionTrack"><i></i></div></div></div>
+    <div id="formBadge" hidden><i class="art"></i><div><strong></strong><small></small><div><b></b></div><span id="flightTip" hidden></span><span id="flightKeys" hidden>空格升　Shift 降　双击空格落地</span></div></div>
+    <div id="trialHud" hidden></div>
+    <div id="owlHud" hidden>
+      <div class="owlName"><small id="owlPhase"></small><strong>曜蚀天枭</strong><small id="owlClock"></small></div>
+      <div class="owlBar"><i id="owlHealth"></i></div>
+      <div class="owlArmor"><i id="owlPlate"></i></div>
+      <div id="owlDetails"></div>
+    </div>
+    <div id="omen" hidden><b id="omenName"></b><span id="omenHint"></span><i id="omenMeter"></i></div>
+    <div id="owlBearing" hidden><i data-i="forward"></i>天枭</div>
+    <div id="notice" role="status"></div>
+    <div id="verse" hidden><span>沉睡的星火</span><i></i><span>听从我的召唤</span><i></i><span>爆裂魔法</span></div>
+    <div id="aim"><div></div><b></b></div>
+    <div id="float"></div>
+    <div id="signals"></div>
+    <button id="chest" data-act="chest" hidden></button>
+    <div id="feed" hidden>
+      <div id="cameraBox">
+        <video id="video" aria-label="摄像头镜像" muted playsinline></video>
+        <canvas id="skeleton" width="480" height="360"></canvas>
+        <div id="sign">请举手</div>
+        <button data-act="hideCamera" class="tiny" title="收起预览，继续识别" aria-label="收起预览"><i data-i="down"></i></button>
+      </div>
+      <div id="palmPaging" hidden title="单手张掌快划。收手不反切，停稳至亮起后可反向划。按 K 锁定时暂停。">
+        <strong id="sweepCue">单手张掌划动</strong>
+        <span data-swipe="left"><b>←</b> 下一招</span><span data-swipe="right"><b>→</b> 上一招</span>
+        <span data-swipe="up"><b>↑</b> 下一页</span><span data-swipe="down"><b>↓</b> 上一页</span>
+      </div>
+      <button data-act="calibrate" id="calibrate" title="轻晃木棍以锁定杖尖"><i data-i="wand"></i><span>校准木棍</span></button>
+    </div>
+    <button data-act="showCamera" id="miniCam" hidden></button>
+    <div id="speech" hidden><div id="meter"></div><span id="heard">正在聆听</span><button id="learnVoice" data-act="learnVoice" title="跟读两遍，适配这招的读法 · Y">跟读</button></div>
+    <div id="listenHelp" role="status" hidden><span></span><strong></strong><small>每次读一遍，等提示变化再继续。<br>只在本次开麦期间生效，按 Y 取消。</small></div>
+    <div id="vitals">
+      <div id="healthSigil"></div>
+      <div><div class="healthTitle"><span>生命</span> <strong id="hp">100</strong><span>/ 100</span></div>
+        <div class="healthTrack"><div id="health"></div></div><div id="controls"><span>WASD 移动</span><span>左键拖动转向</span></div>
+      </div>
+    </div>
+    <div id="dock">
+      <div id="spellLead"><div><button type="button" id="artType" data-act="focus" aria-pressed="false" title="锁定当前法术，避免串招 · K">结印</button><strong id="spellName">螺旋丸</strong><span id="castState" hidden></span></div>
+        <button id="instruction" data-act="guide">点击目标施法</button>
+        <span id="castNote" hidden></span>
+      </div>
+      <div id="strip"><button id="shelf" data-act="shelf" aria-label="整理快捷栏" title="整理快捷栏 · U"><b>1<small>/6</small></b><span>常用</span><kbd>U</kbd></button><div id="bar"></div><button id="deck" data-act="deck" aria-pressed="false" title="切换常用栏和咒术栏 · J"><i data-i="curse"></i><span>咒术</span><kbd>J</kbd></button></div>
+    </div>
+    <div id="actions">
+      <button class="helpBtn" data-act="help" title="玩法和按键 · H"><i data-i="help"></i><span>入门</span></button>
+      <button class="actionBtn" id="battleBtn" data-act="trial" title="三波守卫试炼 · T"><i data-i="swords"></i><span>试炼</span></button>
+      <button class="actionBtn featured" data-act="book" title="打开法术书 · B"><i data-i="book"></i><span>法术书</span><kbd>B</kbd></button>
+    </div>
+    <div id="joyZone" aria-hidden="true"></div>
+    <div id="joystick"><div></div></div>
+    <div id="touchButtons"><button data-act="jump" aria-label="跳跃"><i data-i="up"></i></button><button data-act="cast" aria-label="施法"><i data-i="magic"></i></button></div>
+    <div id="peek" hidden></div>
+    <div id="demo" hidden><span>法术演示</span><button data-act="stopDemo">退出 <i data-i="close"></i></button></div>
+  </div>
+  <div id="flash"></div>
+  <div id="trip" hidden><div><i data-i="compass"></i><span id="tripLabel" role="status"></span><div><b id="tripFill"></b></div></div></div>
+  <button data-act="record" id="reel" title="只录制游戏画面与游戏音效，按 F9 保存" hidden><i></i><span>0:00　停止录制</span></button>
+  <div id="veil" hidden>
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <div class="corners"></div>
+      <div class="modalHead"><div><i id="panelIcon"></i><h2 id="panelTitle"></h2><span id="panelSub"></span></div>
+        <button data-act="shelf" id="shelfLink" class="btn" title="整理快捷栏 · U" hidden><i data-i="book"></i><span>快捷栏</span></button>
+        <button data-act="chains" id="chainLink" class="btn"><i data-i="magic"></i><span>连携谱</span></button>
+        <button data-act="close" class="round" aria-label="关闭" title="返回 · Esc"><i data-i="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </section>
+  </div>
+</main>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+<script type="module" src="/arcana/main.js"></script>
+</body>
+</html>

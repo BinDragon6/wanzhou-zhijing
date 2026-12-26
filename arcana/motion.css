@@ -1,0 +1,142 @@
+/* Sensor selector and body coach. Each group is anchored outside the
+   reticle and keeps the game canvas available for left-drag aiming. */
+.art[style*="--motion"],.quick[style*="--motion"] .art{background-image:url('/arcana/assets/motion.png');background-size:300% 300%}
+.art[style*="--power"],.quick[style*="--power"] .art{background-image:url('/arcana/assets/power.png');background-size:300% 300%}
+#inputModes{position:absolute;left:var(--p);top:calc(max(22px,3.35vh,env(safe-area-inset-top)) + 67px);padding:3px;display:flex;gap:1px;align-items:center;border:1px solid #edca855c;border-radius:9px;background:linear-gradient(120deg,#091e32e6,#102637c9);box-shadow:0 4px 17px #04132138;pointer-events:auto}
+#inputModes button{display:flex;gap:5px;align-items:center;padding:0 clamp(8px,.68vw,14px);height:31px;font-size:clamp(12px,.87vw,15px);font-weight:500;color:#dee6eb;border:1px solid transparent;white-space:nowrap;border-radius:6px}
+#inputModes i{display:flex}
+#inputModes svg{width:16px;height:16px}
+#inputModes button:hover{color:#ffdfa2;background:#ffffff12}
+#inputModes button[aria-pressed="true"]{color:#ffe9b5;border-color:#fdda8b77;background:linear-gradient(135deg,#47646999,#60482291);box-shadow:inset 0 0 8px #ffcf661c}
+#hud:has(#demo:not([hidden])) #inputModes{display:none}
+#motionGauge,#formBadge{display:flex;align-items:center;gap:11px;color:#fff4d9;background:linear-gradient(120deg,#0c2034eb,#101d2fd9);border:1px solid #fbe0a262;box-shadow:0 3px 18px #0413264f;border-radius:10px;position:absolute}
+#motionGauge{left:50%;transform:translateX(-50%);top:59%;width:min(332px,calc(100vw - 28px));min-width:265px;padding:10px 15px 11px 10px;z-index:1;contain:layout paint style;will-change:transform}
+#motionGauge>div:last-child{flex:1}
+#motionGauge>div:last-child>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#motionGauge strong,#formBadge strong{font-size:15px;letter-spacing:.05em;font-weight:600}
+#motionNext,#motionPct,#formBadge small{font-size:12px;display:block;color:#d4e9ef;line-height:1.9}
+#motionPct{color:var(--a);font-size:14px;line-height:1.1;font-variant-numeric:tabular-nums}
+#motionTrack,#formBadge>div>div{height:3px;background:#a6c2d638;border-radius:3px;overflow:hidden}
+#motionTrack i,#formBadge b{display:block;width:100%;height:100%;background:var(--a);transform-origin:left}
+/* Reuse the base shadow. A new variable-radius translucent shadow here can
+   stall the compositor on the first camera charge. */
+#motionGauge #motionTrack i{background:linear-gradient(90deg,var(--a),#ffedb9,var(--a))}
+#motionGauge #motionPct{color:var(--a);font-variant-numeric:tabular-nums}
+#nextPose{width:73px;height:54px;flex:none;line-height:0;contain:strict}
+.pose{display:block;width:100%;height:auto}
+#formBadge{top:calc(max(22px,3.35vh,env(safe-area-inset-top)) + 64px);right:var(--p);padding:8px 13px 10px 10px;min-width:185px}
+#formBadge .art{width:44px;border-radius:50%;border:1px solid var(--a)}
+#formBadge>div{flex:1}
+#formBadge strong{color:var(--a)}
+#formBadge small{line-height:1.7;margin-bottom:2px}
+body[data-mode="body"] #feed{width:clamp(240.5px,19.5vw,340.6px)}
+#cameraBox{max-height:40vh}
+#cameraBox video,#skeleton{object-fit:contain}
+#cameraBox:has(video){background:#0e1e2b}
+.bookGrid .tabs button{gap:4px;font-size:clamp(12px,.98vw,15px)}
+.bookGrid .tabs button svg{width:16px;height:16px}
+.bookGrid .tabs button small{font-size:11px}
+.library.moves{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.library.moves .spellCard{padding:10px 8px;display:flex;align-items:center;flex-direction:row;gap:10px;justify-content:flex-start;text-align:left}
+.library.moves .spellCard .art{width:clamp(37px,min(3.6vw,6vh),54px);flex:none}
+.library.moves .spellCard strong{font-size:clamp(12px,.88vw,15px);letter-spacing:0;line-height:1.38}
+.library.moves kbd{top:2px;left:2px;width:15px;height:15px;font-size:11px}
+.postures{display:flex;align-items:center;justify-content:space-around;padding:11px 7px;border-radius:8px;background:#09192cb0;border:1px solid #abcadd32;gap:2px}
+.postures>div{flex:1;min-width:0;text-align:center;align-self:stretch;font-size:13px;color:#dcecf0}
+.postures i{font-size:23px;color:#d9bf8f;font-family:Georgia;font-style:normal}
+.postures .pose{max-width:96px;max-height:73px;margin:0 auto 5px}
+.originalCall{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;color:#e6f5fe;line-height:1.5;font-size:14px}
+.originalCall>span{font-size:12px;letter-spacing:.12em;color:#e4c991}
+.originalCall>small{font-size:13px;color:#cee7f1}
+.detail:has(.originalCall){gap:13px}
+.detail:has(.postures) .description{font-size:14px;line-height:1.75}
+@media(max-width:1280px){
+ #inputModes{top:73px}#inputModes i{display:none}#inputModes button{height:29px;padding:0 10px}
+ #formBadge{top:72px}
+ .bookGrid .tabs button small{display:none}
+ .library.moves .spellCard{padding:9px 6px;gap:7px}
+}
+@media(max-width:950px){
+ .bookGrid .tabs button svg{display:none}
+ .library.moves .spellCard{gap:5px}
+ .library.moves .spellCard .art{width:32px}
+ #inputModes button{padding:0 8px}
+ #motionGauge{top:56%;transform:translateX(-50%) scale(.9)}
+}
+@media(max-width:680px){
+ #inputModes{top:63px;left:var(--p);padding:2px}
+ #inputModes button{font-size:11px;height:26px;padding:0 7px}
+ #formBadge{top:60px;right:var(--p);transform:scale(.75);transform-origin:top right;min-width:142px}
+ #formBadge i{display:none}
+ body[data-mode="body"] #feed{width:169px}
+ #motionGauge{top:58%;transform:translateX(-50%) scale(.84)}
+ .library.moves{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .library.moves .spellCard{gap:6px;flex-direction:column;padding:8px 3px;text-align:center}
+ .library.moves .spellCard strong{font-size:12px}
+ .tabs button{font-size:12px}
+ .bookGrid .tabs button{letter-spacing:0}
+ #hud:has(#owlHud:not([hidden])) #inputModes{top:61px}
+ #hud:has(#owlHud:not([hidden])) #owlHud{top:101px}
+ #hud:has(#owlHud:not([hidden])) #formBadge{top:188px}
+ #hud:has(#owlHud:not([hidden])) #omen{top:175px}
+}
+@media(max-width:385px){
+ #formBadge{transform:scale(.67)}
+ #inputModes button{padding:0 5px}
+}
+@media(max-height:570px) and (min-width:681px){
+ #inputModes{top:56px;padding:2px}
+ #inputModes button{font-size:11px;height:23px;padding:0 5px}
+ #feed,.touch #feed,body[data-mode="body"] #feed,.touch #miniCam,.touch #speech{top:94px;width:112px}
+ #feed,.touch #feed,body[data-mode="body"] #feed{width:146px}
+ .hasMic #feed,.touch.hasMic #feed,.touch.hasMic #miniCam{top:127px}
+ .touch #speech{width:auto}
+ #formBadge{top:58px;transform:scale(.75);transform-origin:top right}
+ #motionGauge{top:46%;left:auto;right:var(--p);transform:scale(.72);transform-origin:top right}
+}
+.library.moves kbd.extraPage{width:23px;color:#baf2ff}
+@media(max-width:680px){
+ #vitals{top:auto;bottom:calc(var(--bottom) + 114px)}
+ #hud:has(#owlHud:not([hidden])) #vitals{top:auto;bottom:calc(var(--bottom) + 114px)}
+ #formBadge{top:105px}
+ body.touch #vitals{bottom:calc(var(--bottom) + 114px)}
+}
+@media(min-width:681px) and (max-height:570px){
+ #inputModes{top:52px}
+ #vitals{top:auto;bottom:var(--bottom)}
+}
+#perspective[aria-pressed="true"]{color:#ffe6a8;border-color:#e9bf72ad;background:linear-gradient(150deg,#28364cdb,#342b24c9)}
+#perspective .icon{width:19px;height:19px}
+@media(max-width:1180px){#perspective.tool{padding:0;width:37px}#perspective.tool span{display:none}}
+@media(max-width:515px){#header #topTools .separator,#topTools [data-act=map]{display:none}#topTools #perspective.tool{width:32px}}
+@media(max-width:355px){#topTools .round[data-act=sound]{display:none}}
+@media(min-width:1181px) and (max-width:1430px){#north{width:clamp(112px,calc(100vw - 1110px),284px)}}
+@media(min-width:950px) and (max-width:1180px){#north{width:clamp(120px,calc(100vw - 951px),202px)}}
+@media(min-width:1000px){.lesson .guides{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lesson .guides article{padding:15px 12px}.lesson .guides article h3{font-size:clamp(18px,1.54vw,22px)}}
+@media(min-width:541px) and (max-width:999px){.lesson .guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#motionPct{white-space:nowrap}
+#spellLead{position:relative;isolation:isolate}
+#spellLead:before{content:"";position:absolute;z-index:-1;inset:-8px -12% -7px;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#06132699 14%,#07182c6e 60%,transparent 100%)}
+#spellLead #instruction,#castNote{max-width:100%;text-wrap:balance}
+#spellLead #instruction{font-weight:600;letter-spacing:.032em;text-shadow:0 1px 3px #061021,0 0 6px #061021}
+#castState{font-weight:500;line-height:1.5;padding:2px 7px;letter-spacing:.02em;
+  background:#152439d9;color:#ffe4b0;border:1px solid #ecce9266;border-radius:5px;
+  white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#castState.next{color:#aaffea;border-color:#74eeda88;background:#0c343ad9}
+#instruction.taken{color:#baffed}
+#castNote{font-size:clamp(11px,.85vw,14px);line-height:1.4;color:#fae7be;
+  text-shadow:0 1px 3px #030c19,0 1px 6px #041223;letter-spacing:.025em}
+#motionGauge.primed{border-color:#a4f9e5ad}
+#motionGauge.primed #motionNext,#motionGauge.primed #motionPct{color:#9effde;font-weight:600}
+#motionGauge.primed #motionTrack i{background:#99f7dd}
+@media(max-width:680px){
+  #spellLead>div:has(#castState:not([hidden])):before,#spellLead>div:has(#castState:not([hidden])):after{display:none}
+  #spellLead>div{gap:6px}#castState{font-size:10px;padding:1px 4px}
+  #vitals,.touch #vitals,#hud:has(#owlHud:not([hidden])) #vitals{bottom:calc(var(--bottom) + 144px)}
+  #spellLead{gap:2px}#castNote{font-size:11px;letter-spacing:0}
+}
+@media(max-height:570px){#castNote{font-size:10px}#spellLead{gap:0}}
+@media(max-width:720px),(max-height:570px){
+  #cameraBox #sign{padding:4px 6px;font-size:10px;line-height:1.4;letter-spacing:0;max-width:100%;text-wrap:balance}
+}
